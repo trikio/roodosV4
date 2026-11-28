@@ -51,7 +51,10 @@ class CarPriceChartTest extends TestCase
     {
         $ads = $this->ads(20, 2019, 12000000);
         $copies = array_map(fn ($ad) => ['id' => $ad['id'] + 500] + $ad, array_slice($ads, 0, 5));
-        $junk = [['id' => 1, 'price' => 350, 'km' => 40000, 'year' => 2019]]; // UF, no pesos
+        $junk = [
+            ['id' => 1, 'price' => 350, 'km' => 40000, 'year' => 2019],      // UF, no pesos
+            ['id' => 2, 'price' => 3500000, 'km' => 3000, 'year' => 2010],   // km mal escritos
+        ];
         $chart = CarPriceChart::build(array_merge($ads, $copies, $junk));
 
         $this->assertSame(20, $chart['total']);

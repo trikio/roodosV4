@@ -15,6 +15,8 @@ final class CarPriceChart
     public const MIN_POINTS = 15;
     public const MAX_DOTS = 400;
     public const MAX_GROUPS = 3;
+    public const OLD_CAR_YEARS = 5;
+    public const OLD_CAR_MIN_KM = 5000;
 
     /** Drawn twice, so the labels keep a readable size on a phone and on a wide screen. */
     public const LAYOUTS = [
@@ -35,6 +37,10 @@ final class CarPriceChart
             $km = (int) ($point['km'] ?? 0);
             $year = (int) ($point['year'] ?? 0);
             if ($price <= 0 || $km < 100 || $km > 600000 || $year < 1950) {
+                continue;
+            }
+            // A 2005 car with 3.000 km is almost always a typo in the km (or "0 km" meaning unknown).
+            if ($km < self::OLD_CAR_MIN_KM && $year <= (int) date('Y') - self::OLD_CAR_YEARS) {
                 continue;
             }
             if ($highlightId > 0 && (int) ($point['id'] ?? 0) === $highlightId) {
