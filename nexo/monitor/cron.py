@@ -32,6 +32,7 @@ def block():
         lines.append(f"{prefix}{source.schedule} {nexo} run {source.id} {log}")
     lines += [
         "# Monitoreo",
+        f"50 * * * * {nexo} duplicates {log}",
         f"0 6 * * * {nexo} images {log}",
         f"0 8 * * * {nexo} daily {log}",
         f"30 9 * * * {nexo} hunt {log}",

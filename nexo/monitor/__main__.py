@@ -3,7 +3,7 @@ import os
 import subprocess
 import sys
 
-from . import cars, cron, daily, db, dealers, hunt, images, landings, runner, sources
+from . import cars, cron, daily, db, dealers, duplicates, hunt, images, landings, runner, sources
 from .config import ROOT
 from .fmt import day, label, num
 
@@ -18,6 +18,7 @@ def main():
     commands.add_parser("daily", help="foto diaria, vencidos, alertas y resumen por Telegram")
     commands.add_parser("images", help="revisa por muestreo las imágenes de los avisos activos")
     commands.add_parser("hunt", help="busca fuentes candidatas en internet")
+    commands.add_parser("duplicates", help="marca los avisos repetidos para que el índice los excluya (cada hora)")
     dealers_parser = commands.add_parser("dealers", help="automotoras chicas: probar, listar, aprobar")
     dealers_parser.add_argument("action", choices=["probe", "review", "list", "approve", "reject", "pause"])
     dealers_parser.add_argument("hosts", nargs="*")
@@ -51,6 +52,8 @@ def main():
         images.run()
     elif args.command == "hunt":
         hunt.run()
+    elif args.command == "duplicates":
+        duplicates.refresh()
     elif args.command == "dealers":
         if args.action == "probe":
             dealers.probe()

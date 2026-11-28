@@ -36,6 +36,7 @@ bin/nexo sources        # fuentes con su última ejecución
 bin/nexo daily          # foto diaria, vencidos, alertas y resumen por Telegram (8:00)
 bin/nexo images         # revisa por muestreo las imágenes de los avisos activos (6:00)
 bin/nexo hunt           # busca sitios candidatos en internet (9:30)
+bin/nexo duplicates     # oculta los avisos repetidos en varios sitios (cada hora, :50; ver monitor/duplicates.py)
 bin/nexo dealers probe|review|list|approve|reject|pause [hosts] [--all]   # automotoras chicas
 bin/nexo deactivate <fuente> [--yes]   # desactiva los avisos de una fuente que ya no se puede actualizar
 bin/nexo cron [--print] # instala el bloque de nexo en el crontab

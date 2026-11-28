@@ -126,3 +126,11 @@ CREATE TRIGGER roodos.cars_price_update AFTER UPDATE ON roodos.cars FOR EACH ROW
   INSERT INTO nexo.car_prices (car_id, price, changed_at)
   SELECT NEW.id, NEW.price, NOW() FROM DUAL WHERE NEW.price > 0 AND NOT (NEW.price <=> OLD.price)
   ON DUPLICATE KEY UPDATE price = VALUES(price);
+
+-- Avisos repetidos (mismo país, modelo, año, km y precio): los rehace `bin/nexo duplicates` cada hora y
+-- el índice de Manticore los excluye. Va en `roodos` porque producción solo lee esa base.
+CREATE TABLE IF NOT EXISTS roodos.car_duplicates (
+  car_id       BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  original_id  BIGINT UNSIGNED NOT NULL,
+  KEY idx_car_duplicates_original (original_id)
+);
