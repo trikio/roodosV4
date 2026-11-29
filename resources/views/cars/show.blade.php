@@ -24,15 +24,21 @@
         ['label' => $car->title, 'url' => null],
     ]));
 
-    // Where this ad's price falls among the same model of similar years.
-    $priceVerdict = null;
-    if ($priceStats && $car->price > 0) {
-        $diff = ($car->price - $priceStats['avg']) / max(1, $priceStats['avg']);
-        $priceVerdict = match (true) {
-            $diff <= -0.1 => ['Bajo el promedio', 'text-green-700 bg-green-50'],
-            $diff >= 0.1 => ['Sobre el promedio', 'text-amber-700 bg-amber-50'],
-            default => ['En el promedio', 'text-gray-700 bg-gray-100'],
-        };
+    // Price against the same model of about the same year and km (CarPriceEstimate).
+    $priceVerdictClass = [
+        'good' => 'text-green-800 bg-green-50 ring-green-600/20',
+        'fair' => 'text-gray-700 bg-gray-100 ring-gray-500/20',
+        'high' => 'text-amber-800 bg-amber-50 ring-amber-600/20',
+    ];
+    $priceVerdictNote = null;
+    if ($priceEstimate ?? null) {
+        $pct = (int) round(abs($priceEstimate['diff']) * 100);
+        $priceVerdictNote = match ($priceEstimate['verdict']) {
+            'good' => $pct . ' % bajo',
+            'high' => $pct . ' % sobre',
+            default => 'Cerca',
+        } . ' del precio típico (' . $money($priceEstimate['typical']) . ') de '
+            . $priceEstimate['count'] . ' ' . $makeModel . ' de año y kilometraje parecidos.';
     }
     $detailSlot = config('services.adsense.detail_slot');
 @endphp
@@ -79,8 +85,11 @@
                         @if($car->price > 0)
                             <p class="text-3xl font-bold text-gray-900 mb-2">{{ $money($car->price) }}</p>
                         @endif
-                        @if($priceVerdict)
-                            <span class="inline-block text-xs font-medium px-2 py-1 rounded {{ $priceVerdict[1] }} mb-3">{{ $priceVerdict[0] }}</span>
+                        @if($priceVerdictNote)
+                            <p class="mb-3">
+                                <span class="inline-block text-xs font-semibold px-2 py-1 rounded ring-1 ring-inset {{ $priceVerdictClass[$priceEstimate['verdict']] }}">{{ $priceEstimate['label'] }}</span>
+                                <span class="block text-xs text-gray-500 mt-1">{{ $priceVerdictNote }}</span>
+                            </p>
                         @endif
                         <p class="text-sm text-gray-600">
                             {{ implode(' · ', array_filter([$car->year, $car->kilometers ? number_format($car->kilometers, 0, ',', '.') . ' km' : null, $place])) }}

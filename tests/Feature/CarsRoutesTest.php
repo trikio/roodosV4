@@ -210,7 +210,9 @@ class CarsRoutesTest extends TestCase
             ->assertSee('href="https://fuente.example/aviso-38282"', false)
             ->assertSee('Ver aviso en Patiotuerca')
             ->assertSee('$ 14.900')
-            ->assertSee('Bajo el promedio')
+            // Against the twelve 2006–2008 Hilux of the mock: median $ 17.150.
+            ->assertSee('Buen precio')
+            ->assertSee('13 % bajo del precio típico ($ 17.150)', false)
             ->assertSee('Según 11 avisos')
             ->assertSee('Precio de Toyota Hilux según kilometraje')
             ->assertSee('Este auto: 2007', false)
@@ -219,6 +221,24 @@ class CarsRoutesTest extends TestCase
             ->assertSee('href="http://autos.roodos.ec/marca/toyota"', false)
             ->assertSee("push(['Ad Detail Viewed'", false)
             ->assertDontSee('window.location.href', false);
+    }
+
+    public function test_search_results_mark_good_and_high_prices_but_not_normal_ones(): void
+    {
+        $manticore = $this->mockManticore();
+        $row = fn (int $id, int $price) => $this->carRow($id, $price, ['km' => 120000, 'title' => "Hilux {$id}"]);
+        $manticore->shouldReceive('carSearch')->andReturn(['items' => [$row(1, 12000), $row(2, 15000), $row(3, 19000)]]
+            + $this->emptySearchResult(3));
+        $manticore->shouldReceive('carModelPricePoints')->once()->with('car_ec', 1842)->andReturn(array_map(
+            fn ($i) => ['id' => 60000 + $i, 'price' => 15000 + ($i % 3 - 1) * 200, 'km' => 100000 + $i * 3000, 'year' => 2007],
+            range(1, 15)
+        ));
+
+        $html = $this->get('http://autos.roodos.ec/search')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, '>Buen precio</span>'));
+        $this->assertSame(1, substr_count($html, '>Precio alto</span>'));
+        $this->assertStringNotContainsString('Precio normal', $html);
     }
 
     public function test_car_detail_without_make_model_or_enough_prices(): void

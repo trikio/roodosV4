@@ -239,6 +239,12 @@
                             <div class="ml-4 flex-1">
                                 <p class="text-2xl font-bold text-gray-900 mb-3">
                                     {{ $currencySymbol }} {{ number_format($car->price, 0, ',', '.') }}
+                                    {{-- Solo los extremos: "Precio normal" en cada aviso sería ruido --}}
+                                    @php $carVerdict = $priceVerdicts[$car->id] ?? null; @endphp
+                                    @if($carVerdict && $carVerdict['verdict'] !== 'fair')
+                                        <span class="align-middle ml-2 inline-block text-xs font-semibold px-2 py-0.5 rounded ring-1 ring-inset {{ $carVerdict['verdict'] === 'good' ? 'text-green-800 bg-green-50 ring-green-600/20' : 'text-amber-800 bg-amber-50 ring-amber-600/20' }}"
+                                              title="Precio típico de autos parecidos: {{ $currencySymbol }} {{ number_format($carVerdict['typical'], 0, ',', '.') }}">{{ $carVerdict['label'] }}</span>
+                                    @endif
                                 </p>
                                 @php
                                     $carPrimaryLabel = trim(implode(' ', array_filter([$car->brand, $car->model])));

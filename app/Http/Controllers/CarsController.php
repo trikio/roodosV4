@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use App\Services\LandingLinks;
 use App\Services\ManticoreSearchService;
 use App\Support\CarPriceChart;
+use App\Support\CarPriceEstimate;
 use App\Support\CarLandingSnippet;
 use App\Support\LandingClassifier;
 use Illuminate\Support\Facades\Cache;
@@ -171,11 +172,57 @@ class CarsController extends Controller
         if ($modelId <= 0) {
             return null;
         }
-        $index = $this->getCarsIndexName($countryCode);
-        $points = Cache::remember("car-price-points:v1:{$index}:{$modelId}", 21600,
-            fn () => $this->manticore->carModelPricePoints($index, $modelId));
 
-        return CarPriceChart::build($points, $highlight, config('countries.currency.' . strtoupper($countryCode), '$'));
+        return CarPriceChart::build($this->modelPricePoints($countryCode, $modelId), $highlight,
+            config('countries.currency.' . strtoupper($countryCode), '$'));
+    }
+
+    /** Price, km and year of a model's ads, for the chart and the price verdicts; kept 6 hours. */
+    private function modelPricePoints(string $countryCode, int $modelId): array
+    {
+        if ($modelId <= 0) {
+            return [];
+        }
+        $index = $this->getCarsIndexName($countryCode);
+
+        return Cache::remember("car-price-points:v1:{$index}:{$modelId}", 21600,
+            fn () => $this->manticore->carModelPricePoints($index, $modelId));
+    }
+
+    /**
+     * "Buen precio" / "Precio alto" for each listed car (see CarPriceEstimate). A page mixing many
+     * models rates only the first few, so a cold cache costs a bounded number of queries.
+     *
+     * @param iterable<object{id: int, model_id: int, price: int, kilometers: int, year: int}> $cars
+     * @return array<int, array> by car id
+     */
+    private function priceVerdicts(string $countryCode, iterable $cars, int $maxModels = 12): array
+    {
+        $verdicts = [];
+        $models = [];
+        foreach ($cars as $car) {
+            $modelId = (int) ($car->model_id ?? 0);
+            if ($modelId <= 0) {
+                continue;
+            }
+            if (!isset($models[$modelId])) {
+                if (count($models) >= $maxModels) {
+                    continue;
+                }
+                $models[$modelId] = $this->modelPricePoints($countryCode, $modelId);
+            }
+            $rating = CarPriceEstimate::rate($models[$modelId], [
+                'id' => (int) $car->id,
+                'price' => (int) $car->price,
+                'km' => (int) $car->kilometers,
+                'year' => (int) $car->year,
+            ]);
+            if ($rating) {
+                $verdicts[(int) $car->id] = $rating;
+            }
+        }
+
+        return $verdicts;
     }
 
     public function landing(Request $request, $country = null, $slug = null)
@@ -566,6 +613,8 @@ class CarsController extends Controller
             $priceStats = null;
         }
 
+        $highlight = ['id' => $carId, 'price' => $price, 'km' => (int) ($car['km'] ?? 0), 'year' => $year];
+
         return response()
             ->view('cars.show', [
                 'car' => $this->carSummary($car),
@@ -590,12 +639,8 @@ class CarsController extends Controller
                 ]),
                 'priceStats' => $priceStats,
                 'yearSpan' => $year > 0 ? [$year - 2, $year + 2] : null,
-                'priceChart' => $this->priceChart($countryCode, $modelId, [
-                    'id' => $carId,
-                    'price' => $price,
-                    'km' => (int) ($car['km'] ?? 0),
-                    'year' => $year,
-                ]),
+                'priceChart' => $this->priceChart($countryCode, $modelId, $highlight),
+                'priceEstimate' => CarPriceEstimate::rate($this->modelPricePoints($countryCode, $modelId), $highlight),
             ])
             // Listing data copied from the sources and short-lived: kept out of the index, but its
             // links to landings are followed.
@@ -729,8 +774,10 @@ class CarsController extends Controller
                 'url' => $item['url'] ?? '#',
                 'slug' => $item['slug'] ?? '',
                 'nexo_id' => $item['nexo_id'] ?? '',
+                'model_id' => (int) ($item['id_car_model'] ?? 0),
             ];
         });
+        $viewData['priceVerdicts'] = $this->priceVerdicts($countryCode, $carsCollection);
 
         $cars = new CappedPaginator(
             $carsCollection,
