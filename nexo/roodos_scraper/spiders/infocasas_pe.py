@@ -73,6 +73,9 @@ class CasasInfocasasPeSpider(scrapy.Spider):
     name = "casas_infocasas_pe"
     allowed_domains = ["www.infocasas.com.pe"]
     custom_settings = {
+        # robots.txt cierra todo a "Scrapy" (una lista de bots copiada de GitHub) y abre los listados a
+        # los demás: nos identificamos con nombre propio y seguimos sus reglas generales.
+        "USER_AGENT": "Mozilla/5.0 (compatible; RoodosBot/1.0; +https://roodos.com/)",
         "CONCURRENT_REQUESTS": 2,
         "DOWNLOAD_DELAY": 1.0,
         "RANDOMIZE_DOWNLOAD_DELAY": True,
