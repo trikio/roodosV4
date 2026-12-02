@@ -134,3 +134,15 @@ CREATE TABLE IF NOT EXISTS roodos.car_duplicates (
   original_id  BIGINT UNSIGNED NOT NULL,
   KEY idx_car_duplicates_original (original_id)
 );
+
+-- Moneda del aviso cuando no es la del país (casas de Perú en dólares, de Infocasas): `price` queda en
+-- moneda local para filtrar y ordenar, y `price_original` es el precio publicado en `currency`.
+-- MySQL no tiene ADD COLUMN IF NOT EXISTS: se agrega solo si falta.
+SET @add_house_currency = IF(
+  (SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = 'roodos' AND TABLE_NAME = 'houses' AND COLUMN_NAME = 'currency') = 0,
+  'ALTER TABLE roodos.houses ADD COLUMN currency CHAR(3) NULL, ADD COLUMN price_original INT UNSIGNED NULL',
+  'SELECT 1');
+PREPARE add_house_currency FROM @add_house_currency;
+EXECUTE add_house_currency;
+DEALLOCATE PREPARE add_house_currency;

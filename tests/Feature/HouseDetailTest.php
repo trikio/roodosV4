@@ -63,6 +63,29 @@ class HouseDetailTest extends TestCase
             ->assertSee('En lo típico de la zona');
     }
 
+    public function test_peruvian_ad_in_dollars_shows_dollars_with_soles_as_reference(): void
+    {
+        $manticore = Mockery::mock(ManticoreSearchService::class);
+        $manticore->shouldReceive('houseLandings')->andReturn([])->byDefault();
+        $manticore->shouldReceive('getHouseById')->with('house_pe', 77)->andReturn($this->house([
+            'url' => 'https://www.infocasas.com.pe/casa-en-surco/194388007', 'state_name' => 'Lima', 'city_name' => 'Santiago de Surco',
+            'price' => 2433416, 'currency' => 'USD', 'price_original' => 698000,
+        ]));
+        $manticore->shouldReceive('housePriceSample')->andReturn(array_fill(0, 12, ['price' => 2400000, 'size' => 100]));
+        $manticore->shouldReceive('similarHouses')->andReturn([
+            $this->house(['id' => 78, 'title' => 'Casa vecina', 'price' => 1000000, 'currency' => 'USD', 'price_original' => 286000]),
+            $this->house(['id' => 79, 'title' => 'Casa en soles', 'price' => 963300, 'currency' => '', 'price_original' => 0]),
+        ]);
+        $this->app->instance(ManticoreSearchService::class, $manticore);
+
+        $this->get('http://casas.roodos.pe/casa/77')
+            ->assertOk()
+            ->assertSee('US$ 698.000')
+            ->assertSee('≈ S/. 2.433.416')
+            ->assertSee('US$ 286.000')
+            ->assertSee('S/. 963.300');
+    }
+
     public function test_ad_without_operation_type_or_place_shows_only_its_data(): void
     {
         $manticore = Mockery::mock(ManticoreSearchService::class);

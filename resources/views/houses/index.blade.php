@@ -208,8 +208,12 @@
                             </div>
 
                             <div class="ml-4 flex-1">
+                                @php
+                                    $shownPrice = \App\Support\HousePrice::shown((int) $house->price, $house->currency ?? '', (int) ($house->price_original ?? 0), $currencySymbol);
+                                @endphp
                                 <p class="text-2xl font-bold text-gray-900 mb-3">
-                                    {{ $currencySymbol }} {{ number_format($house->price, 0, ',', '.') }}
+                                    {{ $shownPrice['main'] }}
+                                    @if($shownPrice['local'])<span class="text-sm font-normal text-gray-500 ml-1">{{ $shownPrice['local'] }}</span>@endif
                                 </p>
                                 @php
                                     $houseMetaParts = array_values(array_filter([

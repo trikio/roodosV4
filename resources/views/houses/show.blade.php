@@ -3,6 +3,9 @@
 @php
     $currencySymbol = config('countries.currency.' . strtoupper($country), '$');
     $money = fn (int $value) => $currencySymbol . ' ' . number_format($value, 0, ',', '.');
+    // The price as listed (dollars in Peru), with the local currency as a reference.
+    $listed = fn (object $item) => \App\Support\HousePrice::shown((int) $item->price, $item->currency ?? '', (int) ($item->price_original ?? 0), $currencySymbol);
+    $shownPrice = $listed($house);
     $place = implode(', ', array_filter([$house->city, $house->location]));
 
     // "Departamento" + "Venta" -> "departamentos en venta"; without a type, "propiedades".
@@ -45,7 +48,7 @@
 @endphp
 
 @section('page_title', $house->title)
-@section('html_title', $house->title . ($house->price > 0 ? ' - ' . $money($house->price) : '') . ' - Roodos Casas')
+@section('html_title', $house->title . ($house->price > 0 ? ' - ' . $shownPrice['main'] : '') . ' - Roodos Casas')
 @section('meta_description', trim($house->title . ' ' . implode(' · ', array_slice($specs, 0, 3))))
 @section('robots_content', 'noindex,follow')
 
@@ -80,7 +83,9 @@
                     <div class="flex-1 min-w-0">
                         <h1 class="text-2xl font-bold text-gray-900 mb-2">{{ $house->title }}</h1>
                         @if($house->price > 0)
-                            <p class="text-3xl font-bold text-gray-900 mb-2">{{ $money($house->price) }}</p>
+                            <p class="text-3xl font-bold text-gray-900 mb-2">{{ $shownPrice['main'] }}
+                                @if($shownPrice['local'])<span class="block text-base font-normal text-gray-500 mt-1">{{ $shownPrice['local'] }}</span>@endif
+                            </p>
                         @endif
                         @if($verdictLabel)
                             <span class="inline-block text-xs font-medium px-2 py-1 rounded {{ $verdictLabel[1] }} mb-3">{{ $verdictLabel[0] }}</span>
@@ -197,7 +202,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="font-semibold text-gray-900 line-clamp-2">{{ $item->title }}</p>
-                                <p class="font-bold text-gray-900 mt-1">{{ $money($item->price) }}</p>
+                                <p class="font-bold text-gray-900 mt-1">{{ $listed($item)['main'] }}</p>
                                 <p class="text-xs text-gray-500 mt-1">
                                     {{ implode(' · ', array_filter([
                                         $item->size > 0 ? number_format($item->size, 0, ',', '.') . ' m²' : null,

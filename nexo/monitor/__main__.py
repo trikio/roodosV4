@@ -119,6 +119,9 @@ def update():
         result = subprocess.run([*composer, "install", "--no-dev", "--no-interaction", "--quiet"], cwd=repo)
         if result.returncode != 0:
             print(f"composer install falló ({result.returncode}); las landings usan las dependencias anteriores")
+    # Columnas y tablas nuevas antes que el código que las usa (nexo.sql es idempotente).
+    if "nexo/sql/nexo.sql" in changed:
+        db_init()
     if "server-conf/manticoresearch/manticore.conf" in changed and landings.MANTICORE_CONF.exists():
         landings.setup()
     # En un proceso nuevo: este todavía tiene cargado el código anterior al pull.

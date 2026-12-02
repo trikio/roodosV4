@@ -391,19 +391,26 @@ class MySQLRoodosPipeline:
         self.cur.execute("SELECT 1 FROM houses WHERE id_country=%s AND url=%s LIMIT 1", (country, url[:250]))
         exists = self.cur.fetchone() is not None
         title = (self._utf8mb3_safe(d.get("title") or "Sin título") or "Sin título")[:250]
+        # Solo las fuentes con precios en otra moneda escriben currency/price_original (columnas de
+        # nexo.sql): las demás siguen funcionando aunque la base aún no las tenga.
+        has_currency = "currency" in d
+        currency_cols = ", currency, price_original" if has_currency else ""
+        currency_vals = ", %s, %s" if has_currency else ""
+        currency_update = ", currency=VALUES(currency), price_original=VALUES(price_original)" if has_currency else ""
+        currency_params = ((d.get("currency") or None), self._to_int(d.get("price_original"))) if has_currency else ()
         self.cur.execute(
-            """
+            f"""
             INSERT INTO houses (
                 id_country, url, slug, title, image, image_big, id_house_operation, id_house_type,
-                id_state, id_city, details, price, rooms, bath, size, status, created, updated, nexo_id, nexo_flag
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 1, NOW(), %s, %s, 0)
+                id_state, id_city, details, price, rooms, bath, size, status, created, updated, nexo_id, nexo_flag{currency_cols}
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 1, NOW(), %s, %s, 0{currency_vals})
             ON DUPLICATE KEY UPDATE
                 slug=VALUES(slug), title=VALUES(title), image=VALUES(image), image_big=VALUES(image_big),
                 id_house_operation=COALESCE(VALUES(id_house_operation), id_house_operation),
                 id_house_type=COALESCE(VALUES(id_house_type), id_house_type),
                 id_state=COALESCE(VALUES(id_state), id_state), id_city=COALESCE(VALUES(id_city), id_city),
                 details=VALUES(details), price=VALUES(price), rooms=VALUES(rooms), bath=VALUES(bath),
-                size=VALUES(size), updated=VALUES(updated), nexo_id=VALUES(nexo_id), status=1
+                size=VALUES(size), updated=VALUES(updated), nexo_id=VALUES(nexo_id), status=1{currency_update}
             """,
             (
                 country, url[:250], self._slugify(title), title,
@@ -412,6 +419,7 @@ class MySQLRoodosPipeline:
                 state_id, city_id, self._utf8mb3_safe(d.get("details")), self._to_int(d.get("price")),
                 self._to_int(d.get("rooms")), self._to_int(d.get("bath")), self._to_int(d.get("size")),
                 datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"), (d.get("source_label") or "")[:50],
+                *currency_params,
             ),
         )
         self.conn.commit()

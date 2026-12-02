@@ -176,6 +176,11 @@ SOURCES += [
     # 8 páginas. robots.txt y términos lo permiten; aprobada por el usuario el 27-11-2026.
     spider("casas_casaecuador_ec", "ec", "Casa Ecuador", ["casaecuador.net"], "40 2 * * 1",
            vertical="casas", timeout_hours=1, full_crawl=True),
+    # Infocasas Perú (01-12-2026): ~33.700 casas y departamentos en venta y alquiler, la única fuente
+    # de casas de Perú que responde (Urbania, Adondevivir y Nexo Inmobiliario dan 403; MercadoLibre pide
+    # login). ~2.100 páginas por semana. Venta casi toda en dólares: ver spiders/infocasas_pe.py.
+    spider("casas_infocasas_pe", "pe", "Infocasas casas PE", ["www.infocasas.com.pe"], "10 3 * * 2",
+           vertical="casas", timeout_hours=4, full_crawl=True),
 ]
 
 BY_ID = {source.id: source for source in SOURCES}

@@ -42,3 +42,7 @@ class ListingItem(scrapy.Item):
     rooms = scrapy.Field()
     bath = scrapy.Field()
     size = scrapy.Field()
+    # Precio publicado en otra moneda ("USD"): `price` va convertido a la moneda local y estos guardan
+    # el original, que es el que se muestra.
+    currency = scrapy.Field()
+    price_original = scrapy.Field()
