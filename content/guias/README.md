@@ -39,9 +39,9 @@ Entre 800 y 1.200 palabras. Intro corta, secciones con `##`, listas cuando ayuda
 
 | País | Temas |
 |---|---|
-| cl | pie y cuotas · transferir un auto · precio Suzuki Swift · qué revisar antes de comprar · tasación en parte de pago |
-| mx | tecnología de las agencias · documentos para comprar un seminuevo · precio Nissan Versa · evitar fraudes · cómo fija una agencia el precio |
-| pe | stock de concesionarios · transferencia vehicular · auto convertido a GNV/GLP · si fue taxi · seminuevo certificado |
+| cl | pie y cuotas · transferir un auto · precio Suzuki Swift · qué revisar antes de comprar · tasación en parte de pago · permiso de circulación y SOAP · precio Toyota Yaris · kilometraje adulterado · automotora multimarca |
+| mx | tecnología de las agencias · documentos para comprar un seminuevo · precio Nissan Versa · evitar fraudes · cómo fija una agencia el precio · verificación vehicular · precio Chevrolet Aveo · particular vs. agencia |
+| pe | stock de concesionarios · transferencia vehicular · auto convertido a GNV/GLP · si fue taxi · seminuevo certificado · negociar el precio · crédito vehicular en un concesionario |
 | ec | qué pasa cuando le escribes a una concesionaria · traspaso · precio Chevrolet Aveo · qué revisar antes de comprar · consignación |
 
 Al agregar una guía, sumarla a esta tabla y tacharla de la lista de abajo.
@@ -49,22 +49,22 @@ Al agregar una guía, sumarla a esta tabla y tacharla de la lista de abajo.
 ## Temas pendientes
 
 ### Chile
-- Precios: `chevrolet-sail`, `toyota-yaris`, `kia-morning`, `hyundai-accent`, `nissan-versa`, `toyota-hilux`.
-- Trámites: permiso de circulación y SOAP al comprar un usado; revisión técnica (plazos según año); qué hacer si el auto tiene una prenda.
-- Compra: comprar un auto usado a un particular vs. a una automotora; cómo detectar un kilometraje adulterado; auto usado para un primer conductor.
-- Industria: qué es una automotora "multimarca"; cómo funciona la garantía de un usado; cuándo se venden más baratos los autos (temporadas).
+- Precios: `chevrolet-sail`, `kia-morning`, `hyundai-accent`, `nissan-versa`, `toyota-hilux`.
+- Trámites: revisión técnica (plazos según año); qué hacer si el auto tiene una prenda.
+- Compra: comprar un auto usado a un particular vs. a una automotora; auto usado para un primer conductor.
+- Industria: cómo funciona la garantía de un usado; cuándo se venden más baratos los autos (temporadas).
 
 ### México
-- Precios: `chevrolet-aveo`, `nissan-march`, `volkswagen-vento`, `kia-rio`, `toyota-corolla`, `nissan-np300`.
-- Trámites: baja de placas y emplacamiento en otro estado; verificación vehicular al comprar un seminuevo; refacturación.
-- Compra: comprar seminuevo a un particular vs. a una agencia; qué revisar en una pickup usada; crédito para seminuevos.
+- Precios: `nissan-march`, `volkswagen-vento`, `kia-rio`, `toyota-corolla`, `nissan-np300`.
+- Trámites: baja de placas y emplacamiento en otro estado; refacturación.
+- Compra: qué revisar en una pickup usada; crédito para seminuevos.
 - Industria: cómo funcionan los programas de seminuevos certificados de las marcas; cómo se calcula el enganche.
 
 ### Perú
 - (Sin artículos de precios hasta que el índice guarde la moneda.)
-- Trámites: SOAT al comprar un usado; revisión técnica (cuándo corresponde); papeletas de un auto que compraste; impuesto vehicular.
-- Compra: auto usado de remate o subasta; autos de importación usados; cómo negociar el precio de un usado; dólares o soles al comprar un auto.
-- Industria: cómo funciona el crédito vehicular en un concesionario; parte de pago en Perú.
+- Trámites: SOAT al comprar un usado (ojo: las fuentes no coinciden en si el SOAT del vendedor cubre al comprador; confirmar con SBS/APESEG antes de escribir); revisión técnica (cuándo corresponde); papeletas de un auto que compraste; impuesto vehicular.
+- Compra: auto usado de remate o subasta; autos de importación usados; dólares o soles al comprar un auto.
+- Industria: parte de pago en Perú; qué revisa un concesionario antes de recibir un auto usado.
 
 ### Ecuador
 - Precios: `kia-rio`, `chevrolet-sail`, `kia-picanto`, `toyota-hilux`, `hyundai-accent`.
