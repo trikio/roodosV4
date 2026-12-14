@@ -39,35 +39,35 @@ Entre 800 y 1.200 palabras. Intro corta, secciones con `##`, listas cuando ayuda
 
 | País | Temas |
 |---|---|
-| cl | pie y cuotas · transferir un auto · precio Suzuki Swift · qué revisar antes de comprar · tasación en parte de pago |
-| mx | tecnología de las agencias · documentos para comprar un seminuevo · precio Nissan Versa · evitar fraudes · cómo fija una agencia el precio |
-| pe | stock de concesionarios · transferencia vehicular · auto convertido a GNV/GLP · si fue taxi · seminuevo certificado |
-| ec | qué pasa cuando le escribes a una concesionaria · traspaso · precio Chevrolet Aveo · qué revisar antes de comprar · consignación |
+| cl | pie y cuotas · transferir un auto · precio Suzuki Swift · qué revisar antes de comprar · tasación en parte de pago · permiso de circulación y SOAP · precio Toyota Yaris · particular vs. automotora · temporadas de precios · auto con prenda |
+| mx | tecnología de las agencias · documentos para comprar un seminuevo · precio Nissan Versa · evitar fraudes · cómo fija una agencia el precio · verificación vehicular · precio Nissan March · particular vs. agencia · cómo se calcula el enganche |
+| pe | stock de concesionarios · transferencia vehicular · auto convertido a GNV/GLP · si fue taxi · seminuevo certificado · SOAT al comprar un usado · negociar el precio · crédito vehicular en un concesionario |
+| ec | qué pasa cuando le escribes a una concesionaria · traspaso · precio Chevrolet Aveo · qué revisar antes de comprar · consignación · matriculación al comprar un usado · precio Kia Rio |
 
 Al agregar una guía, sumarla a esta tabla y tacharla de la lista de abajo.
 
 ## Temas pendientes
 
 ### Chile
-- Precios: `chevrolet-sail`, `toyota-yaris`, `kia-morning`, `hyundai-accent`, `nissan-versa`, `toyota-hilux`.
-- Trámites: permiso de circulación y SOAP al comprar un usado; revisión técnica (plazos según año); qué hacer si el auto tiene una prenda.
-- Compra: comprar un auto usado a un particular vs. a una automotora; cómo detectar un kilometraje adulterado; auto usado para un primer conductor.
-- Industria: qué es una automotora "multimarca"; cómo funciona la garantía de un usado; cuándo se venden más baratos los autos (temporadas).
+- Precios: `chevrolet-sail`, `kia-morning`, `hyundai-accent`, `nissan-versa`, `toyota-hilux`.
+- Trámites: revisión técnica (plazos según año).
+- Compra: cómo detectar un kilometraje adulterado; auto usado para un primer conductor.
+- Industria: qué es una automotora "multimarca"; cómo funciona la garantía de un usado.
 
 ### México
-- Precios: `chevrolet-aveo`, `nissan-march`, `volkswagen-vento`, `kia-rio`, `toyota-corolla`, `nissan-np300`.
-- Trámites: baja de placas y emplacamiento en otro estado; verificación vehicular al comprar un seminuevo; refacturación.
-- Compra: comprar seminuevo a un particular vs. a una agencia; qué revisar en una pickup usada; crédito para seminuevos.
-- Industria: cómo funcionan los programas de seminuevos certificados de las marcas; cómo se calcula el enganche.
+- Precios: `chevrolet-aveo`, `volkswagen-vento`, `kia-rio`, `toyota-corolla`, `nissan-np300`.
+- Trámites: baja de placas y emplacamiento en otro estado; refacturación.
+- Compra: qué revisar en una pickup usada; crédito para seminuevos.
+- Industria: cómo funcionan los programas de seminuevos certificados de las marcas.
 
 ### Perú
 - (Sin artículos de precios hasta que el índice guarde la moneda.)
-- Trámites: SOAT al comprar un usado; revisión técnica (cuándo corresponde); papeletas de un auto que compraste; impuesto vehicular.
-- Compra: auto usado de remate o subasta; autos de importación usados; cómo negociar el precio de un usado; dólares o soles al comprar un auto.
-- Industria: cómo funciona el crédito vehicular en un concesionario; parte de pago en Perú.
+- Trámites: revisión técnica (cuándo corresponde); papeletas de un auto que compraste; impuesto vehicular.
+- Compra: auto usado de remate o subasta; autos de importación usados; dólares o soles al comprar un auto.
+- Industria: parte de pago en Perú.
 
 ### Ecuador
-- Precios: `kia-rio`, `chevrolet-sail`, `kia-picanto`, `toyota-hilux`, `hyundai-accent`.
-- Trámites: matriculación anual al comprar un usado; revisión técnica vehicular; levantamiento de reserva de dominio; impuesto a la propiedad de vehículos.
+- Precios: `chevrolet-sail`, `kia-picanto`, `toyota-hilux`, `hyundai-accent`.
+- Trámites: revisión técnica vehicular; levantamiento de reserva de dominio; impuesto a la propiedad de vehículos.
 - Compra: carro usado de la Costa vs. de la Sierra (óxido, altura); comprar una camioneta usada; cómo pagar de forma segura.
 - Industria: cómo te tasa un patio tu carro; crédito directo de patios y casas comerciales.
